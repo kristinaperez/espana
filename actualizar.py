@@ -18,10 +18,15 @@ for row in rows:
     d = datetime.date.fromisoformat(row['fecha'])
     date = d.strftime('%d/%m/%Y')
     title, country, paper, lang, link = [html.escape(x) for x in (row['titulo'],row['pais'],row['medio'],row['idioma'],url)]
+    author = html.escape(row['autor'])
+    summary = html.escape(row['resumen'])
+    access = ' · Texto completo para suscriptores' if row['acceso']=='suscripción' else ''
     cards.append(f'''<article class="lectura">
     <strong>{country} · {paper}</strong> · <time datetime="{d}">{date}</time>
     <h3>{title}</h3>
-    <a href="{link}" target="_blank" rel="noopener noreferrer">Leer en {lang} ↗</a>
+    <p>{summary}</p>
+    <div>Por {author}{access}</div>
+    <a href="{link}" target="_blank" rel="noopener noreferrer">Ver original en {lang} ↗</a>
     </article>''')
 blocks = []
 for i in range(0,len(cards),10):

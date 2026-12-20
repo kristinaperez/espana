@@ -119,6 +119,22 @@
     #el-mundo-en-espanol .mundo-row + .mundo-row{border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
     #el-mundo-en-espanol .mundo-header{font-weight:700;background:color-mix(in srgb,currentColor 9%,transparent)}
     #el-mundo-en-espanol .mundo-record a{text-decoration:underline;text-underline-offset:.14em}
+    #el-mundo-en-espanol .music-block{margin:1.15rem 0 1.65rem}
+    #el-mundo-en-espanol .music-block h3{margin:0 0 .3rem}
+    #el-mundo-en-espanol .music-intro{margin:0 0 .75rem;font-size:.95rem}
+    #el-mundo-en-espanol .music-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.75rem}
+    #el-mundo-en-espanol .music-card{min-width:0;display:grid;gap:.5rem;align-content:start;padding:.8rem .85rem;border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:.7rem;overflow-wrap:anywhere}
+    #el-mundo-en-espanol .music-card-title{margin:0;display:grid;gap:.1rem;font-size:1rem}
+    #el-mundo-en-espanol .music-release{font-weight:400;font-style:italic}
+    #el-mundo-en-espanol .music-caption{margin:0;font-size:.92rem}
+    #el-mundo-en-espanol .music-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem}
+    #el-mundo-en-espanol .music-play{font:inherit;font-weight:600;color:inherit;background:color-mix(in srgb,currentColor 9%,transparent);border:1px solid color-mix(in srgb,currentColor 40%,transparent);border-radius:.45rem;padding:.45rem .8rem;cursor:pointer;min-height:2.5rem}
+    #el-mundo-en-espanol .music-play:hover{background:color-mix(in srgb,currentColor 16%,transparent)}
+    #el-mundo-en-espanol .music-play:focus-visible,#el-mundo-en-espanol .music-source:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+    #el-mundo-en-espanol .music-source{text-decoration:underline;text-underline-offset:.14em}
+    #el-mundo-en-espanol .music-unavailable{margin:0;font-size:.88rem}
+    #el-mundo-en-espanol .music-player{min-width:0;max-width:100%}
+    #el-mundo-en-espanol .music-frame{display:block;width:100%;max-width:100%;border:0}
     @media(max-width:600px){
       #el-mundo-en-espanol .mundo-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
       #el-mundo-en-espanol .mundo-filters label:last-child{grid-column:1/-1}
@@ -196,6 +212,11 @@
     <section class="section glass" id="el-mundo-en-espanol" aria-labelledby="mundo-title">
       <h2 id="mundo-title">El mundo en español</h2>
       <p>Una selección de creadores y proyectos de todo el mundo: fútbol, comida y recetas, y música. Los enlaces llevan a las fuentes originales; algunas publican en otros idiomas. Figurar aquí no implica que exista una colaboración.</p>
+      <section class="music-block" id="mundo-musica" aria-labelledby="mundo-musica-title" data-src="data/music-embeds.json" hidden>
+        <h3 id="mundo-musica-title">Música</h3>
+        <p class="music-intro">Discos elegidos a mano. El reproductor de Bandcamp solo se carga cuando pulsas «Escuchar aquí», y el sonido lo pones tú.</p>
+        <div class="music-list"></div>
+      </section>
       <div class="mundo-filters" hidden>
         <label>Tema<select id="mundo-topic"><option value="all">Todos</option><option value="0">Fútbol</option><option value="1">Comida y recetas</option><option value="2">Música</option></select></label>
         <label>País<select id="mundo-location"><option value="">Todos los países</option><option>Alemania</option><option>Alemania (foco)</option><option>Alemania / EE. UU.</option><option>Argentina</option><option>Argentina / EE. UU.</option><option>Asia (foco)</option><option>Australia</option><option>Australia / internacional</option><option>Austria (base)</option><option>Balcanes (foco)</option><option>Bélgica (foco)</option><option>Bolivia</option><option>Brasil</option><option>Brasil (foco)</option><option>Brasil / EE. UU.</option><option>Chequia</option><option>Chile</option><option>Chile / EE. UU.</option><option>Colombia</option><option>Colombia / diáspora</option><option>Colombia / EE. UU.</option><option>Corea del Sur (base)</option><option>Corea del Sur (foco)</option><option>Corea del Sur / diáspora</option><option>Corea del Sur / EE. UU.</option><option>Costa Rica</option><option>Costa Rica / EE. UU.</option><option>Cuba / EE. UU.</option><option>Ecuador</option><option>Ecuador / diáspora</option><option>EE. UU.</option><option>EE. UU. (base)</option><option>España</option><option>España (base)</option><option>España (Bilbao)</option><option>España (Cataluña)</option><option>España (foco)</option><option>España / EE. UU.</option><option>España / internacional</option><option>España / perspectiva internacional</option><option>Estados Unidos</option><option>Europa (foco)</option><option>Filipinas</option><option>Filipinas / Canadá</option><option>Filipinas / diáspora</option><option>Filipinas / EE. UU.</option><option>Filipinas / Nueva Zelanda</option><option>Francia</option><option>Francia / Canadá</option><option>Francia / EE. UU. / internacional</option><option>Grecia</option><option>Guatemala</option><option>Guatemala/México</option><option>India / EE. UU.</option><option>India / Emiratos Árabes Unidos</option><option>Indonesia / diáspora</option><option>Indonesia / EE. UU.</option><option>Internacional</option><option>Irlanda</option><option>Japón</option><option>Japón (base)</option><option>Japón (foco)</option><option>Japón / EE. UU.</option><option>Malasia</option><option>Malasia / diáspora</option><option>Marruecos / diáspora</option><option>Marruecos / Reino Unido</option><option>México</option><option>México (foco)</option><option>México / diáspora</option><option>México / EE. UU.</option><option>México / Italia</option><option>No indicado</option><option>Nueva Zelanda</option><option>Oceanía (foco)</option><option>Países nórdicos (foco)</option><option>Panamá</option><option>Paraguay / EE. UU.</option><option>Perú</option><option>Perú / Chile</option><option>Perú / diáspora</option><option>Perú / EE. UU.</option><option>Portugal</option><option>Portugal (foco)</option><option>Portugal / Canadá</option><option>Puerto Rico</option><option>Puerto Rico / EE. UU.</option><option>Puerto Rico / Marruecos / EE. UU.</option><option>Reino Unido</option><option>Reino Unido (Escocia)</option><option>Reino Unido (Gales)</option><option>Reino Unido / EE. UU.</option><option>Reino Unido / España</option><option>República Dominicana</option><option>República Dominicana / EE. UU.</option><option>Sudáfrica</option><option>Sudeste asiático (foco)</option><option>Tailandia (foco)</option><option>Tailandia / Canadá</option><option>Tailandia / EE. UU.</option><option>Turquía / Reino Unido</option><option>Uruguay</option><option>Venezuela / EE. UU.</option><option>Vietnam</option><option>Vietnam / EE. UU.</option><option>Zambia</option></select></label>
@@ -530,6 +551,7 @@
     </div>
     <a href="https://github.com/levinishnikov/personal-site" class="footer-template" target="_blank" rel="noopener noreferrer" title="Plantilla de código abierto de Daniel Levinishnikov">personal-site</a>
   </footer>
+  <script src="js/music-embeds.js" defer></script>
   <script src="https://kristinaperes.es/site.js" defer></script>
 
 </body>

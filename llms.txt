@@ -17,3 +17,8 @@ El directorio El mundo en español reúne enlaces externos organizados por país
 
 ## Otros proyectos
 - [Cristina Pérez](https://kristinaperes.es/): actividad profesional y proyectos de la autora.
+
+## Información ampliada
+Cristina Pérez diseña modelos de negocio a partir de los hábitos de las personas. Creó España por la mañana para quienes leen la prensa mientras toman el primer café del día en un bar.
+
+- [Versión ampliada](https://espana.kristinaperes.es/llms-full.txt)

@@ -41,14 +41,21 @@
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://kristinaperes.es/#website",
-      "url": "https://kristinaperes.es/",
-      "name": "KristinaPeres.es",
-      "alternateName": "Cristina Pérez",
+      "@id": "https://espana.kristinaperes.es/#website",
+      "url": "https://espana.kristinaperes.es/",
+      "name": "España por la mañana",
+      "creator": {
+        "@id": "https://kristinaperes.es/#owner"
+      },
       "publisher": {
         "@id": "https://kristinaperes.es/#owner"
       },
-      "inLanguage": "es"
+      "inLanguage": "es",
+      "description": "Cristina Pérez diseña modelos de negocio a partir de los hábitos de las personas. Creó España por la mañana para quienes leen la prensa mientras toman el primer café del día en un bar.",
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Personas que leen la prensa durante el desayuno en los bares de España"
+      }
     },
     {
       "@type": "Person",
@@ -58,8 +65,8 @@
       "familyName": "Pérez",
       "url": "https://kristinaperes.es/",
       "image": "https://kristinaperes.es/avatar.jpg",
-      "jobTitle": "Tecnología e IA aplicada a pequeños negocios",
-      "description": "Cristina Pérez crea herramientas de IA, automatizaciones, contenido y productos digitales para pequeños negocios. Desde Zaragoza.",
+      "jobTitle": "Emprendedora y diseñadora de modelos de negocio",
+      "description": "Cristina Pérez diseña modelos de negocio a partir de los hábitos de las personas. Creó España por la mañana para quienes leen la prensa mientras toman el primer café del día en un bar. Trabaja en marketing, economía aplicada y automatización de procesos para pymes desde Zaragoza.",
       "email": "mailto:contact@kristinaperes.es",
       "address": {
         "@type": "PostalAddress",
@@ -78,7 +85,13 @@
         "Marketing en redes sociales",
         "Reels y vídeo corto",
         "DevOps",
-        "Telegram para empresas"
+        "Telegram para empresas",
+        "Diseño de modelos de negocio",
+        "Economía aplicada",
+        "Marketing",
+        "Desarrollo comercial para pymes",
+        "Análisis de hábitos de consumo",
+        "Automatización de procesos empresariales"
       ]
     },
     {
@@ -87,12 +100,21 @@
       "url": "https://espana.kristinaperes.es/",
       "name": "España por la mañana — Cristina Pérez",
       "isPartOf": {
-        "@id": "https://kristinaperes.es/#website"
+        "@id": "https://espana.kristinaperes.es/#website"
       },
-      "about": {
+      "about": "Vida cotidiana en España y prensa local europea",
+      "inLanguage": "es",
+      "author": {
         "@id": "https://kristinaperes.es/#owner"
       },
-      "inLanguage": "es"
+      "hasPart": [
+        {
+          "@id": "https://espana.kristinaperes.es/#torrero-32-viviendas"
+        },
+        {
+          "@id": "https://espana.kristinaperes.es/#cafe-periodico-y-bar"
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -111,6 +133,33 @@
           "item": "https://espana.kristinaperes.es/"
         }
       ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://espana.kristinaperes.es/#torrero-32-viviendas",
+      "url": "https://espana.kristinaperes.es/#torrero-32-viviendas",
+      "headline": "Torrero tendrá 32 viviendas de alquiler asequible junto a la avenida de América",
+      "author": {
+        "@id": "https://kristinaperes.es/#owner"
+      },
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://espana.kristinaperes.es/#webpage"
+      },
+      "datePublished": "2026-12-19"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://espana.kristinaperes.es/#cafe-periodico-y-bar",
+      "url": "https://espana.kristinaperes.es/#cafe-periodico-y-bar",
+      "headline": "Café, periódico y bar: así se informa España por la mañana",
+      "author": {
+        "@id": "https://kristinaperes.es/#owner"
+      },
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://espana.kristinaperes.es/#webpage"
+      }
     }
   ]
 }</script>
@@ -164,7 +213,7 @@
       <span class="breadcrumb-current">España por la mañana</span>
     </nav>
     <h1 class="page-title">España por la mañana</h1>
-    <p class="page-lead">Para leer con el café. Notas sobre la vida en España y noticias de pequeños periódicos de toda Europa.</p>
+    <p class="page-lead">Creé este portal para quienes toman el primer café del día en un bar y hojean la prensa. Aquí comparto mis notas sobre la vida en España y noticias de pequeños periódicos europeos.</p>
 
     <p class="mundo-jump"><a href="#el-mundo-en-espanol">Explora El mundo en español ↓</a></p>
     <section class="section glass reveal" id="notas">
@@ -177,7 +226,7 @@
         <p><strong>¿Cuándo se podrán solicitar los pisos?</strong> El anuncio del 18 de diciembre comunica el inicio de las obras. Todavía no indica cuándo se abrirá el plazo de solicitud ni cuánto costará el alquiler.</p>
         <p><a href="https://www.zaragoza.es/sede/servicio/noticia/367751">Leer el anuncio del Ayuntamiento de Zaragoza ↗</a></p>
       </article>
-      <article class="prose">
+      <article class="prose" id="cafe-periodico-y-bar">
         <h3>Café, periódico y bar: así se informa España por la mañana</h3>
         <p><small style="color:var(--muted)">17 de diciembre de 2026 · Cristina Pérez</small></p>
         <p>Os cuento otra cosa curiosa sobre cómo viven los españoles.</p>

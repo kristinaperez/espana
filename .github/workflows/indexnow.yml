@@ -1,0 +1,20 @@
+name: Notify IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['**/*.html', 'sitemap.xml', 'data/lecturas.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Submit changed sitemap pages
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: python3 .github/indexnow.py

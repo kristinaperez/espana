@@ -13,7 +13,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parent
 QUEUE = Path.home() / ".espana-lecturas" / "candidates.json"
-LIMIT = 2 * 1024 * 1024
+LIMIT = 4 * 1024 * 1024
 ATOM = "{http://www.w3.org/2005/Atom}"
 
 
@@ -44,14 +44,23 @@ def day(raw):
 
 
 def parse_feed(xml, source):
-    if len(xml) > LIMIT or b"<!DOCTYPE" in xml.upper() or b"\0" in xml:
-        raise ValueError("Oversized or unsupported XML")
+    if len(xml) > LIMIT:
+        raise ValueError(f"Feed exceeds {LIMIT} bytes")
+    # Some sites print blank lines before the XML declaration.
+    xml = xml.lstrip()
+    if xml[:14].lower() == b"<!doctype html" or xml[:5].lower() == b"<html":
+        raise ValueError("HTML page instead of a feed")
+    if b"<!DOCTYPE" in xml.upper() or b"\0" in xml:
+        raise ValueError("Unsupported XML")
     root = ET.fromstring(xml)
     atom = root.tag == ATOM + "feed"
     if not atom and (root.tag != "rss" or root.find("channel") is None):
         raise ValueError("Expected RSS or Atom")
+    entries = root.findall(ATOM + "entry" if atom else "channel/item")
+    if not entries:
+        raise ValueError("Feed has no entries")
     results = {}
-    for entry in root.findall(ATOM + "entry" if atom else "channel/item"):
+    for entry in entries:
         if atom:
             link = next((e.get("href") for e in entry.findall(ATOM + "link")
                          if e.get("rel", "alternate") == "alternate"
@@ -60,8 +69,10 @@ def parse_feed(xml, source):
             link = entry.findtext("link")
         if not link or not link.strip():
             continue
+        # Unfilled newsletter placeholder: ?adt_ei={{ email }}
+        link = re.sub(r"([?&])adt_ei=[^&#]*", r"\1", link.strip())
         try:
-            parts = checked(urljoin(source["site"], link.strip()), source["site"])
+            parts = checked(urljoin(source["site"], link), source["site"])
         except ValueError:
             continue
         query = urlencode([(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True)
@@ -78,7 +89,9 @@ def parse_feed(xml, source):
 
 def fetch(source):
     feed = source["feed"]
-    checked(feed, source["site"])
+    # feedHost: exact external feed host approved by the editor in feeds.json.
+    # Article links must still belong to the site.
+    checked(feed, "https://" + source["feedHost"] if "feedHost" in source else source["site"])
     request = Request(feed, headers={"User-Agent": "EspanaLecturas/1.0"})
     with build_opener(Redirects()).open(request, timeout=8) as response:
         checked(response.geturl(), feed)

@@ -153,5 +153,17 @@
   {"name":"My Greek Dish","category":"Cocina","language":"und","site":"https://www.mygreekdish.com/","feed":"https://www.mygreekdish.com/feed","enabled":false},
   {"name":"Taste of Maroc","category":"Cocina","language":"und","site":"https://tasteofmaroc.com/","feed":"https://tasteofmaroc.com/feed","enabled":false},
   {"name":"Pardon Your French","category":"Cocina","language":"und","site":"https://pardonyourfrench.com/","feed":"https://pardonyourfrench.com/feed","enabled":true},
-  {"name":"Brotwein","category":"Cocina","language":"und","site":"https://brotwein.net/","feed":"https://brotwein.net/feed","enabled":true}
+  {"name":"Brotwein","category":"Cocina","language":"und","site":"https://brotwein.net/","feed":"https://brotwein.net/feed","enabled":true},
+  {"name":"El Táctico Club","category":"Fútbol","language":"und","site":"https://tactico.substack.com/","feed":"https://tactico.substack.com/feed","enabled":true},
+  {"name":"La Cocina Chilena de Pilar Hernández","category":"Cocina","language":"und","site":"https://cocinachilena.cl/","feed":"https://cocinachilena.cl/feed/","enabled":false},
+  {"name":"My Colombian Recipes","category":"Cocina","language":"und","site":"https://www.mycolombianrecipes.com/es/","feed":"https://www.mycolombianrecipes.com/es/feed/","enabled":true},
+  {"name":"K League United","category":"Fútbol","language":"und","site":"https://www.kleagueunited.com/","feed":"https://www.kleagueunited.com/feeds/posts/default","enabled":true},
+  {"name":"The Football History Boys","category":"Fútbol","language":"und","site":"https://www.thefootballhistoryboys.com/","feed":"https://www.thefootballhistoryboys.com/feeds/posts/default?redirect=false","enabled":true},
+  {"name":"My Spanish Taste","category":"Cocina","language":"und","site":"https://myspanishtaste.blogspot.com/","feed":"https://myspanishtaste.blogspot.com/feeds/posts/default?redirect=false","enabled":false},
+  {"name":"Mari’s Cakes","category":"Cocina","language":"und","site":"https://www.mariscakes.net/","feed":"https://www.mariscakes.net/feeds/posts/default?redirect=false","enabled":false},
+  {"name":"Salu Salo Recipes","category":"Cocina","language":"und","site":"https://salu-salo.com/","feed":"https://feeds.feedburner.com/SaluSalo","feedHost":"feeds.feedburner.com","enabled":true},
+  {"name":"J-Talk Podcast","category":"Fútbol","language":"und","site":"https://jtalkpod.podbean.com/","feed":"https://feed.podbean.com/jtalkpod/feed.xml","feedHost":"feed.podbean.com","enabled":true},
+  {"name":"The Aussie Football Passport","category":"Fútbol","language":"und","site":"https://theaussiefootballpassport.alitu.com/","feed":"https://feeds.alitu.com/78207189","feedHost":"feeds.alitu.com","enabled":true},
+  {"name":"El Femenino","category":"Fútbol","language":"und","site":"https://elfemenino.com.ar/","feed":"https://elfemenino.com.ar/feed/","enabled":true},
+  {"name":"The Unlikely Baker","category":"Cocina","language":"und","site":"https://theunlikelybaker.com/","feed":"https://theunlikelybaker.com/feed/","enabled":true}
 ]
